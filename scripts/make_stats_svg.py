@@ -63,8 +63,8 @@ def load_stats():
 
     # monthly (last 12 months)
     monthly = defaultdict(int)
-    for d in days:
-        monthly[d["date"][:7]] += d["count"]
+    for day in days:
+        monthly[day["date"][:7]] += day["count"]
     # last 12 months ending this month
     now = datetime.now()
     months = []
