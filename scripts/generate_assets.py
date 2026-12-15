@@ -62,7 +62,7 @@ def panel_open(w, h, gid, glow="tl"):
                     f'stop-opacity="{op}"/><stop offset="1" stop-color="{col}" stop-opacity="0"/>'
                     f'</radialGradient>')
         body.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#{gid}g{i})"/>')
-    body.append(stars(w, h, seed=hash(gid) % 999))
+    body.append(stars(w, h, seed=sum(gid.encode()) % 999))
     # Soft entrance for every panel: content fades in while rising gently.
     # SMIL spline = ease-out; fill="freeze" holds the resting state.
     ease = ('calcMode="spline" keyTimes="0;1" keySplines="0.22 0.61 0.21 1" '
@@ -118,11 +118,14 @@ def hero():
           f'fill="{INK}" letter-spacing="-1">Shivansh Singh '
           f'<tspan fill="{LIME}">Pokhariya</tspan></text>')
     # tagline with lime slashes
-    s += (f'<text x="64" y="238" font-family="{SANS}" font-size="30" fill="{INK}">'
+    # textLength locks the tagline end so the logo sits right after the
+    # slash in every font the viewer's system substitutes.
+    s += (f'<text x="64" y="238" font-family="{SANS}" font-size="30" fill="{INK}" '
+          f'textLength="402" lengthAdjust="spacingAndGlyphs">'
           f'physics <tspan fill="{LIME}" font-weight="700">/</tspan> '
-          f'artificial intelligence</text>')
-    # NVIDIA eyemark only (no wordmark), Simple Icons path, NVIDIA green.
-    s += ('<g transform="translate(556 198) scale(2.2)"><path fill="#76b900" d="'
+          f'artificial intelligence <tspan fill="{LIME}" font-weight="700">/</tspan></text>')
+    # NVIDIA eyemark only (no wordmark), inline right after the slash.
+    s += ('<g transform="translate(478 198) scale(2.2)"><path fill="#76b900" d="'
           'M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 '
           '6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185'
           'v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952'
