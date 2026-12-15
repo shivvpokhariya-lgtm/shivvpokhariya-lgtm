@@ -130,7 +130,11 @@ def portrait_squares(x=36, y=36, w=237, h=274, photo=PHOTO):
                 f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{cell:.1f}" height="{cell:.1f}" '
                 f'rx="0.8" fill="{shade(grid[r][c])}" opacity="0">'
                 f'<animate attributeName="opacity" from="0" to="1" '
-                f'begin="{delay:.2f}s" dur="0.25s" fill="freeze"/></rect>')
+                f'begin="{delay:.2f}s" dur="0.25s" fill="freeze"/>'
+                f'<animate attributeName="opacity" values="1;0.72;1" '
+                f'keyTimes="0;0.5;1" calcMode="spline" '
+                f'keySplines="0.42 0 0.58 1;0.42 0 0.58 1" '
+                f'begin="{2.0 + c*0.045:.2f}s" dur="3.0s" repeatCount="indefinite"/></rect>')
     return "".join(out)
 
 if __name__ == "__main__":

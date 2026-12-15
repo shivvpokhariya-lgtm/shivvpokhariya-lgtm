@@ -26,16 +26,24 @@ SANS = "-apple-system,Segoe UI,Helvetica,Arial,sans-serif"
 CYCLE = 8.0
 
 def loop_anim(delay, op=1):
-    # Entrance once, then a shine wave travels through (Shivansh 15 Dec:
-    # animation ho, blink na ho — colour shine -> dim -> shine like a wave).
-    # Wave phase follows build order (delay), never drops to zero.
-    dim = round(op * 0.62, 2)
+    # Entrance once, then static. Wave lives ONLY on pixel squares
+    # (name, portrait, contribution graph) — Shivansh 15 Dec: sab kuch
+    # blink nahi hona chahiye, naam/pixels mein ho animation.
     return (f'<animate attributeName="opacity" from="0" to="{op}" '
+            f'begin="{delay:.2f}s" dur="0.25s" fill="freeze"/>')
+
+def wave_anim(delay, phase):
+    # Shine -> dim -> shine, phase by column so the wave travels across.
+    return (f'<animate attributeName="opacity" from="0" to="1" '
             f'begin="{delay:.2f}s" dur="0.25s" fill="freeze"/>'
-            f'<animate attributeName="opacity" values="{op};{dim};{op}" '
+            f'<animate attributeName="opacity" values="1;0.72;1" '
             f'keyTimes="0;0.5;1" calcMode="spline" '
             f'keySplines="0.42 0 0.58 1;0.42 0 0.58 1" '
-            f'begin="{1.8 + delay:.2f}s" dur="3.4s" repeatCount="indefinite"/>')
+            f'begin="{2.0 + phase:.2f}s" dur="3.0s" repeatCount="indefinite"/>')
+
+def sq_wave(x, y, s, fill, delay, phase, rx=2):
+    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{s}" height="{s}" rx="{rx}" '
+            f'fill="{fill}" opacity="0">{wave_anim(delay, phase)}</rect>')
 
 def esc(s): return s.replace("&", "&amp;").replace("<", "&lt;")
 
@@ -62,18 +70,21 @@ FONT57 = {
 }
 
 def dot_text(text, x, y, cell, gap, t, delay0=0.0, step=0.012):
-    out, cx, order = [], x, 0
+    out, cx, order, col_idx = [], x, 0, 0
     for ch in text:
         glyph = FONT57[ch]
         for col in range(5):
             for row in range(7):
                 if glyph[row][col] == "1":
-                    out.append(sq(cx + col*(cell+gap), y + row*(cell+gap), cell,
-                                  t["accent"], delay0 + order*step, rx=2)); order += 1
+                    out.append(sq_wave(cx + col*(cell+gap), y + row*(cell+gap), cell,
+                                       t["accent"], delay0 + order*step,
+                                       phase=col_idx*0.07, rx=2)); order += 1
                 else:
                     out.append(sq(cx + col*(cell+gap), y + row*(cell+gap), cell,
                                   t["faint"], None, rx=2, op=0.55))
+            col_idx += 1
         cx += 5*(cell+gap) + cell*1.4
+        col_idx += 1
     return "".join(out)
 
 def header(label, cmd, x, y, t):
@@ -96,15 +107,7 @@ def card(x, y, w, h, t, delay=0.1):
 # ---------- 1 hero ----------
 def hero(t):
     body = portrait_squares(36, 36, 237, 274)
-    # portrait: entrance freeze + same shine wave, phase by row delay
-    def wave(m):
-        d = float(m.group(1))
-        return (m.group(0) +
-                f'<animate attributeName="opacity" values="1;0.62;1" '
-                f'keyTimes="0;0.5;1" calcMode="spline" '
-                f'keySplines="0.42 0 0.58 1;0.42 0 0.58 1" '
-                f'begin="{1.8 + d:.2f}s" dur="3.4s" repeatCount="indefinite"/>')
-    body = re.sub(r'<animate attributeName="opacity" from="0" to="1" begin="([\d.]+)s" dur="0.25s" fill="freeze"/>', wave, body)
+    # portrait squares carry their own column-phase shine wave
     body += dot_text("SHIVANSH", 312, 44, 8.6, 2.8, t, 0.15)
     body += dot_text("SINGH", 312, 44+7*11.4+22, 8.6, 2.8, t, 0.85)
     body += txt(314, 44+2*(7*11.4)+86, "physics / artificial intelligence", t, 19,
@@ -261,7 +264,11 @@ def streak(t):
         pos = idx + offset
         col, row = divmod(pos, 7)
         x, y = gx + col*pitch, gy + row*pitch
-        body += sq(x, y, cell, levels[d["level"]], 0.1+col*0.02, rx=2)
+        if d["count"] > 0:
+            body += sq_wave(x, y, cell, levels[d["level"]], 0.1+col*0.02,
+                            phase=col*0.05, rx=2)
+        else:
+            body += sq(x, y, cell, levels[d["level"]], 0.1+col*0.02, rx=2)
         dt = datetime.date.fromisoformat(d["date"])
         if dt.day <= 7 and dt.month not in seen_month and col > 0:
             seen_month.add(dt.month)
@@ -284,6 +291,36 @@ PROJECTS = [
     ("mirai-academy", "Private", ["Study app — 11,704 JEE PYQs,", "boards + JEE in one place"], "TypeScript", ""),
     ("mirai-progression-tracker", "Public", ["MSOT progression tracker —", "AKTU NEP scheme, Supabase"], "HTML", "stars 0 · forks 0"),
 ]
+
+PROJECT_LINKS = {
+    "aarthik": "https://github.com/shivvpokhariya-lgtm/aarthik",
+    "sableshield": "https://github.com/shivvpokhariya-lgtm/sableshield",
+    "mirai-academy": "https://academy.miraisot.com/#home",
+    "mirai-progression-tracker": "https://github.com/shivvpokhariya-lgtm/mirai-progression-tracker",
+}
+
+def projects_header(t):
+    return svg_doc(W, 64, header("projects", "gh repo list --pinned", 36, 40, t), t)
+
+def project_card(t, i):
+    name, vis, desc, lang, meta = PROJECTS[i]
+    tw, th = 430, 128
+    x, y, d = 6, 6, 0.12
+    body = card(x, y, tw, th, t, d)
+    body += sq(x+20, y+20, 13, t["accent"], d+0.05, rx=3)
+    body += txt(x+42, y+32, name, t, 16, fill=t["accent"], weight="700", delay=d+0.08)
+    pill_w = 52 if vis == "Public" else 58
+    body += (f'<rect x="{x+tw-pill_w-16}" y="{y+18}" width="{pill_w}" height="20" rx="10" '
+             f'fill="none" stroke="{t["accent"]}" opacity="0">{loop_anim(d+0.1)}</rect>')
+    body += txt(x+tw-pill_w/2-16, y+32, vis, t, 10.5, fill=t["accent"],
+                anchor="middle", delay=d+0.12)
+    for j, line in enumerate(desc):
+        body += txt(x+20, y+62+j*20, line, t, 13, fill=t["muted"], font=SANS, delay=d+0.15+j*0.05)
+    body += sq(x+20, y+th-26, 9, t["accent"], d+0.25, rx=2)
+    body += txt(x+36, y+th-17, lang, t, 12.5, fill=t["muted"], delay=d+0.28)
+    if meta:
+        body += txt(x+tw-20, y+th-17, meta, t, 12.5, fill=t["muted"], anchor="end", delay=d+0.3)
+    return svg_doc(tw+12, th+12, body, t)
 
 def projects(t):
     tw, th, gap = 398, 116, 12
