@@ -39,7 +39,20 @@ def stars(w, h, seed=7, n=90):
         x, y = rng.uniform(6, w - 6), rng.uniform(6, h - 6)
         r = rng.choice([1, 1, 1.4, 1.8])
         o = rng.uniform(0.12, 0.55)
-        out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="#cfd6ff" opacity="{o:.2f}"/>')
+        # Gentle life: slow drift a few px and a soft twinkle, each star on
+        # its own clock (negative begin = already mid-cycle at load).
+        dx, dy = rng.uniform(-4, 4), rng.uniform(-3, 3)
+        drift = rng.uniform(6, 11)
+        twinkle = rng.uniform(2.6, 5.2)
+        begin = -rng.uniform(0, 6)
+        out.append(
+            f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="#cfd6ff" opacity="{o:.2f}">'
+            f'<animateTransform attributeName="transform" type="translate" '
+            f'values="0 0;{dx:.1f} {dy:.1f};0 0" dur="{drift:.1f}s" '
+            f'begin="{begin:.1f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" '
+            f'values="{o:.2f};{o * 0.35:.2f};{o:.2f}" dur="{twinkle:.1f}s" '
+            f'begin="{begin:.1f}s" repeatCount="indefinite"/></circle>')
     return "".join(out)
 
 
