@@ -45,6 +45,19 @@ def sq_wave(x, y, s, fill, delay, phase, rx=2):
     return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{s}" height="{s}" rx="{rx}" '
             f'fill="{fill}" opacity="0">{wave_anim(delay, phase)}</rect>')
 
+def sq_shine(x, y, s, fill, delay, phase, rx=2):
+    # Shine band sweeping across, like the old green contribution graph:
+    # square sits at base colour, flashes bright as the band passes.
+    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{s}" height="{s}" rx="{rx}" '
+            f'fill="{fill}" opacity="0">'
+            f'<animate attributeName="opacity" from="0" to="1" '
+            f'begin="{delay:.2f}s" dur="0.25s" fill="freeze"/>'
+            f'<animate attributeName="fill" '
+            f'values="{fill};{fill};#ffe3e3;{fill};{fill}" '
+            f'keyTimes="0;0.40;0.50;0.60;1" calcMode="spline" '
+            f'keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" '
+            f'begin="{2.0 + phase:.2f}s" dur="4.0s" repeatCount="indefinite"/></rect>')
+
 def esc(s): return s.replace("&", "&amp;").replace("<", "&lt;")
 
 def sq(x, y, s, fill, delay=None, rx=2, op=1):
@@ -187,7 +200,7 @@ def stack(t):
     for i, (name, mono) in enumerate(STACK):
         x = 36 + (i % cols)*(tw+gap); y = 62 + (i//cols)*(th+gap)
         body += card(x, y, tw, th, t, 0.12+i*0.07)
-        body += sq_wave(x+tw/2-17, y+13, 34, REDS[i], 0.18+i*0.07,
+        body += sq_shine(x+tw/2-17, y+13, 34, REDS[i], 0.18+i*0.07,
                         phase=(i % cols)*0.07, rx=8)
         body += txt(x+tw/2, y+36, mono, t, 14, fill="#ffffff", font=SANS, weight="800",
                     anchor="middle", delay=0.22+i*0.07)
@@ -214,7 +227,7 @@ def stats_languages(t):
         n = 0 if v == 0 else max(1, round(math.sqrt(v)/math.sqrt(210)*10))
         for k in range(n):
             shade = REDS[(k*2+i) % len(REDS)]
-            body += sq_wave(cx-cell/2, base_y-(k+1)*(cell+gap), cell, shade,
+            body += sq_shine(cx-cell/2, base_y-(k+1)*(cell+gap), cell, shade,
                             0.2+k*0.09+i*0.05, phase=i*0.08+k*0.03, rx=2.5)
         body += txt(cx, base_y-n*(cell+gap)-12, num, t, 17, weight="700",
                     anchor="middle", delay=0.35+n*0.09)
@@ -227,7 +240,7 @@ def stats_languages(t):
     wx, wy, wc, wg = 616, 66, 13, 3
     for idx, col in enumerate(cells[:100]):
         r, c = divmod(idx, 10)
-        body += sq_wave(wx+c*(wc+wg), wy+r*(wc+wg), wc, col,
+        body += sq_shine(wx+c*(wc+wg), wy+r*(wc+wg), wc, col,
                         0.15+idx*0.012, phase=c*0.07, rx=2.5)
     ly = wy + 10*(wc+wg) + 16
     for i, (name, pct, col) in enumerate(LANGS):
@@ -268,7 +281,7 @@ def streak(t):
         col, row = divmod(pos, 7)
         x, y = gx + col*pitch, gy + row*pitch
         # whole graph waves, empty cells included (his order: especially streak)
-        body += sq_wave(x, y, cell, levels[d["level"]], 0.1+col*0.02,
+        body += sq_shine(x, y, cell, levels[d["level"]], 0.1+col*0.02,
                         phase=col*0.05, rx=2)
         dt = datetime.date.fromisoformat(d["date"])
         if dt.day <= 7 and dt.month not in seen_month and col > 0:
@@ -375,7 +388,7 @@ def footer(t):
                 fill=t["muted"], delay=0.9)
     n, cell, gap = 72, 8, 2.6
     for i in range(n):
-        body += sq_wave(58+i*(cell+gap), 84, cell, REDS[i % len(REDS)],
+        body += sq_shine(58+i*(cell+gap), 84, cell, REDS[i % len(REDS)],
                         0.35+i*0.012, phase=i*0.04, rx=2)
     return svg_doc(W, h, body, t)
 
