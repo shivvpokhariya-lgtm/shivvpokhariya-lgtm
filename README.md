@@ -1,43 +1,47 @@
-<p align="center">
-  <img src="assets/hero-v5.svg" width="100%" alt="Shivansh Singh Pokhariya — physics / artificial intelligence" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img alt="Shivansh Singh — physics / artificial intelligence" src="assets/hero.svg" width="880">
+</picture>
 
-<p align="center">
-  <img src="assets/about-v5.svg" width="100%" alt="About Shivansh" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/about.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/about-light.svg">
+  <img alt="about — git log --graph" src="assets/about.svg" width="880">
+</picture>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/shivansh-singh-432baa34a"><img src="assets/social-linkedin-v5.svg" width="32.6%" alt="LinkedIn — Shivansh Singh" /></a>
-  <a href="https://www.instagram.com/shivvpokhariya"><img src="assets/social-instagram-v5.svg" width="32.6%" alt="Instagram — @shivvpokhariya" /></a>
-  <a href="https://github.com/shivvpokhariya-lgtm"><img src="assets/social-github-v5.svg" width="32.6%" alt="GitHub — @shivvpokhariya-lgtm" /></a>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg">
+  <img alt="stack" src="assets/stack.svg" width="880">
+</picture>
 
-<p align="center">
-  <img src="assets/featured-header-v5.svg" width="100%" alt="Featured work" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
+  <img alt="stats and languages" src="assets/stats.svg" width="880">
+</picture>
 
-<p align="center">
-  <a href="https://github.com/shivvpokhariya-lgtm/aarthik"><img src="assets/card-aarthik-v5.svg" width="49.3%" alt="aarthik — AI personal accounting assistant" /></a>
-  <a href="https://github.com/shivvpokhariya-lgtm"><img src="assets/card-sableshield-v5.svg" width="49.3%" alt="sableshield — scam-call detection for seniors" /></a>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/streak.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/streak-light.svg">
+  <img alt="contribution streak" src="assets/streak.svg" width="880">
+</picture>
 
-<p align="center">
-  <a href="https://github.com/shivvpokhariya-lgtm"><img src="assets/card-mirai-academy-v5.svg" width="49.3%" alt="mirai-academy — study app with 11,704 JEE PYQs" /></a>
-  <a href="https://github.com/shivvpokhariya-lgtm/mirai-progression-tracker"><img src="assets/card-mirai-progression-tracker-v5.svg" width="49.3%" alt="mirai-progression-tracker — student progression tracker, AKTU NEP scheme, Supabase backend" /></a>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects-light.svg">
+  <img alt="projects" src="assets/projects.svg" width="880">
+</picture>
 
-<p align="center">
-  <img src="assets/tools-v5.svg" width="100%" alt="Tools: Python, C++, TypeScript, React, Next.js, Node, Kotlin, Docker, Supabase, FFmpeg" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/socials.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/socials-light.svg">
+  <img alt="socials" src="assets/socials.svg" width="880">
+</picture>
 
-<p align="center">
-  <img src="assets/year-in-code-v5.svg" width="100%" alt="Year in code — contribution city" />
-</p>
-
-<p align="center">
-  <img src="assets/fish-v5.svg" width="100%" alt="The fish only eats the empty contribution days" />
-</p>
-
-<p align="center">
-  <sub>be curious, for the love of physics · panels regenerate every morning via GitHub Actions</sub>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
+  <img alt="git push origin main" src="assets/footer.svg" width="880">
+</picture>
