@@ -12,7 +12,10 @@ Usage standalone: python3 photo_to_pixels.py [photo.jpg]
 Writes assets/portrait.svg. generate_panels.py imports portrait_squares().
 """
 import os, sys
-from PIL import Image, ImageOps, ImageFilter
+try:
+    from PIL import Image, ImageOps, ImageFilter
+except ImportError:  # CI regen uses APPROVED_GRID, no PIL needed
+    Image = ImageOps = ImageFilter = None
 
 ROOT = os.path.expanduser("~/workspace/github-profile-squares")
 PHOTO = os.path.expanduser(

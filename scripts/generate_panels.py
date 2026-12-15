@@ -10,7 +10,12 @@ import json, math, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 from photo_to_pixels import portrait_squares, PHOTO as PORTRAIT_PHOTO
 
-ROOT = os.path.expanduser("~/workspace/github-profile-squares")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Live data written by scripts/update_data.py (GitHub Action, every 2h).
+try:
+    PROFILE = json.load(open(os.path.join(ROOT, "data", "profile.json")))
+except Exception:
+    PROFILE = {}
 ASSETS, PREVIEW = os.path.join(ROOT, "assets"), os.path.join(ROOT, "preview")
 os.makedirs(ASSETS, exist_ok=True); os.makedirs(PREVIEW, exist_ok=True)
 
@@ -210,10 +215,15 @@ def stack(t):
 # ---------- 4 stats + languages ----------
 # Real, 15 Dec 2026: github-readme-stats (GitHub API) commits last year 210,
 # PRs 1, issues 0, stars 0; public repos 12 (github.com profile scrape).
-STATS = [("210", "commits"), ("1", "PRs"), ("0", "issues"), ("0", "stars"), ("12", "repos")]
-LANGS = [("HTML", 68.45, "#ff2b2b"), ("JavaScript", 16.86, "#fca5a5"),
-         ("Kotlin", 9.37, "#ff7a66"), ("Python", 4.05, "#991b1b"),
-         ("PLpgSQL", 0.83, "#ffc4b8"), ("CSS", 0.45, "#7f1d1d")]
+_s = PROFILE.get("stats", {})
+STATS = [(str(_s.get("commits", 210)), "commits"), (str(_s.get("prs", 1)), "PRs"),
+         (str(_s.get("issues", 0)), "issues"), (str(_s.get("stars", 0)), "stars"),
+         (str(_s.get("repos", 12)), "repos")]
+LANG_COLORS = ["#ff2b2b", "#fca5a5", "#ff7a66", "#991b1b", "#ffc4b8", "#7f1d1d"]
+LANGS = [(name, pct, LANG_COLORS[i % len(LANG_COLORS)])
+         for i, (name, pct) in enumerate(PROFILE.get("languages") or
+         [("HTML", 68.45), ("JavaScript", 16.86), ("Kotlin", 9.37),
+          ("Python", 4.05), ("PLpgSQL", 0.83), ("CSS", 0.45)])]
 
 def stats_languages(t):
     h = 300
@@ -221,10 +231,11 @@ def stats_languages(t):
     body += header("languages", "", 616, 44, t)
     # bars: sqrt scale, max 11 squares
     base_y, cell, gap = 252, 13, 3
-    vals = [210, 1, 0, 0, 12]
+    vals = [int(n) for n, _ in STATS]
+    vmax = max(vals) or 1
     for i, ((num, label), v) in enumerate(zip(STATS, vals)):
         cx = 86 + i*104
-        n = 0 if v == 0 else max(1, round(math.sqrt(v)/math.sqrt(210)*10))
+        n = 0 if v == 0 else max(1, round(math.sqrt(v)/math.sqrt(vmax)*10))
         for k in range(n):
             shade = REDS[(k*2+i) % len(REDS)]
             body += sq_shine(cx-cell/2, base_y-(k+1)*(cell+gap), cell, shade,
@@ -233,10 +244,10 @@ def stats_languages(t):
                     anchor="middle", delay=0.35+n*0.09)
         body += txt(cx, base_y+22, label, t, 12, fill=t["muted"], anchor="middle", delay=0.4)
     # waffle 10x10
-    counts = [68, 17, 9, 4, 1, 1]
     cells = []
-    for (name, pct, col), c in zip(LANGS, counts):
-        cells += [col]*c
+    for (name, pct, col) in LANGS:
+        cells += [col]*max(1, round(pct))
+    cells = (cells + [LANGS[-1][2]]*100)[:100]
     wx, wy, wc, wg = 616, 66, 13, 3
     for idx, col in enumerate(cells[:100]):
         r, c = divmod(idx, 10)
@@ -318,6 +329,9 @@ def projects_header(t):
 
 def project_card(t, i):
     name, vis, desc, lang, meta = PROJECTS[i]
+    live = PROFILE.get("projects", {}).get(name)
+    if live:
+        meta = f"stars {live['stars']} · forks {live['forks']}"
     tw, th = 430, 128
     x, y, d = 6, 6, 0.12
     body = card(x, y, tw, th, t, d)
