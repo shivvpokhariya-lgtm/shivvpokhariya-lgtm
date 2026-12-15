@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Shivansh Singh Pokhariya — physics / artificial intelligence" />
+  <img src="assets/hero.svg?v=4" width="100%" alt="Shivansh Singh Pokhariya — physics / artificial intelligence" />
 </p>
 
 <p align="center">

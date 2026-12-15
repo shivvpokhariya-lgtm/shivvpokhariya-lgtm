@@ -121,11 +121,11 @@ def hero():
     # textLength locks the tagline end so the logo sits right after the
     # slash in every font the viewer's system substitutes.
     s += (f'<text x="64" y="238" font-family="{SANS}" font-size="30" fill="{INK}" '
-          f'textLength="402" lengthAdjust="spacingAndGlyphs">'
+          f'textLength="385" lengthAdjust="spacingAndGlyphs">'
           f'physics <tspan fill="{LIME}" font-weight="700">/</tspan> '
-          f'artificial intelligence <tspan fill="{LIME}" font-weight="700">/</tspan></text>')
-    # NVIDIA eyemark only (no wordmark), inline right after the slash.
-    s += ('<g transform="translate(478 198) scale(2.2)"><path fill="#76b900" d="'
+          f'artificial intelligence</text>')
+    # NVIDIA eyemark only (no wordmark), one space after the tagline.
+    s += ('<g transform="translate(461 198) scale(2.2)"><path fill="#76b900" d="'
           'M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 '
           '6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185'
           'v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952'
