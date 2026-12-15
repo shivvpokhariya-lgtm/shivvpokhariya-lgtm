@@ -187,7 +187,8 @@ def stack(t):
     for i, (name, mono) in enumerate(STACK):
         x = 36 + (i % cols)*(tw+gap); y = 62 + (i//cols)*(th+gap)
         body += card(x, y, tw, th, t, 0.12+i*0.07)
-        body += sq(x+tw/2-17, y+13, 34, REDS[i], 0.18+i*0.07, rx=8)
+        body += sq_wave(x+tw/2-17, y+13, 34, REDS[i], 0.18+i*0.07,
+                        phase=(i % cols)*0.07, rx=8)
         body += txt(x+tw/2, y+36, mono, t, 14, fill="#ffffff", font=SANS, weight="800",
                     anchor="middle", delay=0.22+i*0.07)
         body += txt(x+tw/2, y+68, name, t, 11.5, font=SANS, anchor="middle", delay=0.26+i*0.07)
@@ -213,7 +214,8 @@ def stats_languages(t):
         n = 0 if v == 0 else max(1, round(math.sqrt(v)/math.sqrt(210)*10))
         for k in range(n):
             shade = REDS[(k*2+i) % len(REDS)]
-            body += sq(cx-cell/2, base_y-(k+1)*(cell+gap), cell, shade, 0.2+k*0.09+i*0.05, rx=2.5)
+            body += sq_wave(cx-cell/2, base_y-(k+1)*(cell+gap), cell, shade,
+                            0.2+k*0.09+i*0.05, phase=i*0.08+k*0.03, rx=2.5)
         body += txt(cx, base_y-n*(cell+gap)-12, num, t, 17, weight="700",
                     anchor="middle", delay=0.35+n*0.09)
         body += txt(cx, base_y+22, label, t, 12, fill=t["muted"], anchor="middle", delay=0.4)
@@ -225,7 +227,8 @@ def stats_languages(t):
     wx, wy, wc, wg = 616, 66, 13, 3
     for idx, col in enumerate(cells[:100]):
         r, c = divmod(idx, 10)
-        body += sq(wx+c*(wc+wg), wy+r*(wc+wg), wc, col, 0.15+idx*0.012, rx=2.5)
+        body += sq_wave(wx+c*(wc+wg), wy+r*(wc+wg), wc, col,
+                        0.15+idx*0.012, phase=c*0.07, rx=2.5)
     ly = wy + 10*(wc+wg) + 16
     for i, (name, pct, col) in enumerate(LANGS):
         col_i, row_i = i % 2, i // 2
@@ -264,11 +267,9 @@ def streak(t):
         pos = idx + offset
         col, row = divmod(pos, 7)
         x, y = gx + col*pitch, gy + row*pitch
-        if d["count"] > 0:
-            body += sq_wave(x, y, cell, levels[d["level"]], 0.1+col*0.02,
-                            phase=col*0.05, rx=2)
-        else:
-            body += sq(x, y, cell, levels[d["level"]], 0.1+col*0.02, rx=2)
+        # whole graph waves, empty cells included (his order: especially streak)
+        body += sq_wave(x, y, cell, levels[d["level"]], 0.1+col*0.02,
+                        phase=col*0.05, rx=2)
         dt = datetime.date.fromisoformat(d["date"])
         if dt.day <= 7 and dt.month not in seen_month and col > 0:
             seen_month.add(dt.month)
@@ -374,7 +375,8 @@ def footer(t):
                 fill=t["muted"], delay=0.9)
     n, cell, gap = 72, 8, 2.6
     for i in range(n):
-        body += sq(58+i*(cell+gap), 84, cell, REDS[i % len(REDS)], 0.35+i*0.012, rx=2)
+        body += sq_wave(58+i*(cell+gap), 84, cell, REDS[i % len(REDS)],
+                        0.35+i*0.012, phase=i*0.04, rx=2)
     return svg_doc(W, h, body, t)
 
 PANELS = [("hero", hero), ("about", about), ("stack", stack),
