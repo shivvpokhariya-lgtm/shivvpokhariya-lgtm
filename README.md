@@ -1,18 +1,43 @@
-<div align="center">
+<p align="center">
+  <img src="assets/hero.svg" width="100%" alt="Shivansh Singh Pokhariya — physics / artificial intelligence / NVIDIA" />
+</p>
 
-<h3><code>shivansh@github ~ $ ./contributions.sh</code></h3>
+<p align="center">
+  <img src="assets/about.svg" width="100%" alt="About Shivansh" />
+</p>
 
-<img src="./contrib-heatmap.svg" width="860" />
+<p align="center">
+  <a href="https://www.linkedin.com/in/shivansh-singh-432baa34a"><img src="assets/social-linkedin.svg" width="32.6%" alt="LinkedIn — Shivansh Singh" /></a>
+  <a href="https://www.instagram.com/shivvpokhariya"><img src="assets/social-instagram.svg" width="32.6%" alt="Instagram — @shivvpokhariya" /></a>
+  <a href="https://github.com/shivvpokhariya-lgtm"><img src="assets/social-github.svg" width="32.6%" alt="GitHub — @shivvpokhariya-lgtm" /></a>
+</p>
 
-<br><br>
+<p align="center">
+  <img src="assets/featured-header.svg" width="100%" alt="Featured work" />
+</p>
 
-<h3><code>shivansh@github ~ $ whoami</code></h3>
+<p align="center">
+  <a href="https://github.com/shivvpokhariya-lgtm/aarthik"><img src="assets/card-aarthik.svg" width="49.3%" alt="aarthik — AI personal accounting assistant" /></a>
+  <a href="https://github.com/shivvpokhariya-lgtm"><img src="assets/card-sableshield.svg" width="49.3%" alt="sableshield — scam-call detection for seniors" /></a>
+</p>
 
-<table>
-<tr>
-  <td valign="middle" align="center"><img src="./portrait-v2.svg" width="460" /></td>
-  <td valign="top"><img src="./stats-panel.svg" width="460" /></td>
-</tr>
-</table>
+<p align="center">
+  <a href="https://github.com/shivvpokhariya-lgtm"><img src="assets/card-mirai-academy.svg" width="49.3%" alt="mirai-academy — study app with 11,704 JEE PYQs" /></a>
+  <a href="https://github.com/shivvpokhariya-lgtm/mirai-progression-tracker"><img src="assets/card-mirai-progression-tracker.svg" width="49.3%" alt="mirai-progression-tracker — MSOT student progression tracker, AKTU NEP scheme, Supabase backend" /></a>
+</p>
 
-</div>
+<p align="center">
+  <img src="assets/tools.svg" width="100%" alt="Tools: Python, C++, TypeScript, React, Next.js, Node, Kotlin, Docker, Supabase, FFmpeg" />
+</p>
+
+<p align="center">
+  <img src="assets/year-in-code.svg" width="100%" alt="Year in code — contribution city" />
+</p>
+
+<p align="center">
+  <img src="assets/fish.svg" width="100%" alt="The fish only eats the empty contribution days" />
+</p>
+
+<p align="center">
+  <sub>be curious, for the love of physics · panels regenerate every morning via GitHub Actions</sub>
+</p>
