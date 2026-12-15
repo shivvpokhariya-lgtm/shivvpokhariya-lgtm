@@ -96,6 +96,9 @@ def panel_close(w, h):
 
 
 def write(name, svg):
+    # -v5 suffix: GitHub's image cache ignores ?v= query strings, so a new
+    # filename is the only reliable way to make profile changes show at once.
+    name = name.replace(".svg", "-v5.svg")
     path = os.path.join(ASSETS, name)
     with open(path, "w") as f:
         f.write(svg)
