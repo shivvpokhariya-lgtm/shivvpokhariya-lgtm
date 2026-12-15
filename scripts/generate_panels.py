@@ -26,9 +26,16 @@ SANS = "-apple-system,Segoe UI,Helvetica,Arial,sans-serif"
 CYCLE = 8.0
 
 def loop_anim(delay, op=1):
-    a = min(0.30, (delay + 0.25) / CYCLE)
-    return (f'<animate attributeName="opacity" values="0;{op};{op};0;0" '
-            f'keyTimes="0;{a:.3f};0.775;0.875;1" dur="{CYCLE}s" repeatCount="indefinite"/>')
+    # Entrance once, then a shine wave travels through (Shivansh 15 Dec:
+    # animation ho, blink na ho — colour shine -> dim -> shine like a wave).
+    # Wave phase follows build order (delay), never drops to zero.
+    dim = round(op * 0.62, 2)
+    return (f'<animate attributeName="opacity" from="0" to="{op}" '
+            f'begin="{delay:.2f}s" dur="0.25s" fill="freeze"/>'
+            f'<animate attributeName="opacity" values="{op};{dim};{op}" '
+            f'keyTimes="0;0.5;1" calcMode="spline" '
+            f'keySplines="0.42 0 0.58 1;0.42 0 0.58 1" '
+            f'begin="{1.8 + delay:.2f}s" dur="3.4s" repeatCount="indefinite"/>')
 
 def esc(s): return s.replace("&", "&amp;").replace("<", "&lt;")
 
@@ -89,10 +96,15 @@ def card(x, y, w, h, t, delay=0.1):
 # ---------- 1 hero ----------
 def hero(t):
     body = portrait_squares(36, 36, 237, 274)
-    # convert portrait freeze-animates to loop
-    def repl(m):
-        return loop_anim(float(m.group(1)))
-    body = re.sub(r'<animate attributeName="opacity" from="0" to="1" begin="([\d.]+)s" dur="0.25s" fill="freeze"/>', repl, body)
+    # portrait: entrance freeze + same shine wave, phase by row delay
+    def wave(m):
+        d = float(m.group(1))
+        return (m.group(0) +
+                f'<animate attributeName="opacity" values="1;0.62;1" '
+                f'keyTimes="0;0.5;1" calcMode="spline" '
+                f'keySplines="0.42 0 0.58 1;0.42 0 0.58 1" '
+                f'begin="{1.8 + d:.2f}s" dur="3.4s" repeatCount="indefinite"/>')
+    body = re.sub(r'<animate attributeName="opacity" from="0" to="1" begin="([\d.]+)s" dur="0.25s" fill="freeze"/>', wave, body)
     body += dot_text("SHIVANSH", 312, 44, 8.6, 2.8, t, 0.15)
     body += dot_text("SINGH", 312, 44+7*11.4+22, 8.6, 2.8, t, 0.85)
     body += txt(314, 44+2*(7*11.4)+86, "physics / artificial intelligence", t, 19,
@@ -142,8 +154,13 @@ def about(t):
             body += txt(tx, y+4, tag, t, 13, fill=t["accent"], weight="700", delay=0.25+i*0.18); tx += 118
         if "@@EYEMARK@@" in msg:
             pre = msg.split("@@EYEMARK@@")[0]
-            body += txt(tx, y+4, pre, t, 13.5, delay=0.25+i*0.18)
-            lx = tx + len(pre)*7.35 - 18
+            # Monospace advance at 13.5px = 8.1px/char; pin with textLength so
+            # the eyemark lands one space after "for" in every substituted font.
+            pre_w = len(pre) * 8.1
+            body += (f'<text x="{tx}" y="{y+4}" font-family="{FONT}" font-size="13.5" '
+                     f'textLength="{pre_w:.0f}" lengthAdjust="spacingAndGlyphs" '
+                     f'fill="{t["text"]}" opacity="0">{esc(pre)}{loop_anim(0.25+i*0.18)}</text>')
+            lx = tx + pre_w + 2
             body += (f'<g transform="translate({lx:.0f} {y-11}) scale(0.85)" opacity="0">'
                      f'{loop_anim(0.3+i*0.18)}<path fill="#76b900" d="{EYEMARK_PATH}"/></g>')
         else:
