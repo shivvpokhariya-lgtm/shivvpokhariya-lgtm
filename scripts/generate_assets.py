@@ -63,14 +63,22 @@ def panel_open(w, h, gid, glow="tl"):
                     f'</radialGradient>')
         body.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#{gid}g{i})"/>')
     body.append(stars(w, h, seed=hash(gid) % 999))
+    # Soft entrance for every panel: content fades in while rising gently.
+    # SMIL spline = ease-out; fill="freeze" holds the resting state.
+    ease = ('calcMode="spline" keyTimes="0;1" keySplines="0.22 0.61 0.21 1" '
+            'fill="freeze"')
+    enter = (f'<g>'
+             f'<animate attributeName="opacity" values="0;1" dur="0.9s" {ease}/>'
+             f'<animateTransform attributeName="transform" type="translate" '
+             f'values="0 16;0 0" dur="0.9s" {ease}/>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
             f'viewBox="0 0 {w} {h}" role="img">'
             f'<defs>{"".join(defs)}</defs>'
-            f'<g clip-path="url(#{gid}clip)">{"".join(body)}')
+            f'<g clip-path="url(#{gid}clip)">{"".join(body)}{enter}')
 
 
 def panel_close(w, h):
-    return (f'</g><rect width="{w}" height="{h}" rx="18" fill="none" '
+    return (f'</g></g><rect width="{w}" height="{h}" rx="18" fill="none" '
             f'stroke="{BORDER}" stroke-width="1.5"/></svg>')
 
 
@@ -111,8 +119,22 @@ def hero():
           f'<tspan fill="{LIME}">Pokhariya</tspan></text>')
     # tagline with lime slashes
     s += (f'<text x="64" y="238" font-family="{SANS}" font-size="30" fill="{INK}">'
-          f'physics <tspan fill="{LIME}" font-weight="700">/</tspan> artificial intelligence '
-          f'<tspan fill="{LIME}" font-weight="700">/</tspan> NVIDIA</text>')
+          f'physics <tspan fill="{LIME}" font-weight="700">/</tspan> '
+          f'artificial intelligence</text>')
+    # NVIDIA eyemark only (no wordmark), Simple Icons path, NVIDIA green.
+    s += ('<g transform="translate(556 198) scale(2.2)"><path fill="#76b900" d="'
+          'M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 '
+          '6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185'
+          'v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952'
+          'a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 '
+          '4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097'
+          'v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 '
+          '2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0'
+          '-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673'
+          '-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 '
+          '1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533'
+          'V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237'
+          'c-4.84-.6-6.492-5.936-6.492-5.936z"/></g>')
     # pills
     s += (f'<rect x="64" y="278" width="292" height="48" rx="24" fill="{LIME}"/>'
           f'<text x="210" y="310" text-anchor="middle" font-family="{SANS}" font-size="23" '
@@ -128,7 +150,7 @@ def hero():
 
 # ---------- about ----------
 def about():
-    w, h = W, 372
+    w, h = W, 348
     s = panel_open(w, h, "about", "tr")
     s += (f'<text x="48" y="58" font-family="{MONO}" font-size="21" font-weight="700" '
           f'fill="{LIME}">~/about</text>')
@@ -139,16 +161,17 @@ def about():
           f'fill="{INK}">I study <tspan fill="{LIME}">physics</tspan>. Also '
           f'<tspan fill="{LIME}">artificial intelligence</tspan></text>'
           f'<rect x="50" y="192" width="150" height="5" rx="2.5" fill="{LIME}"/>')
-    mono_lines = [
-        ("school", "MSOT '30 · CSE (AI/ML)"),
-        ("obsessed", "physics · mathematics · AI"),
-        ("#", "be curious, for the love of physics"),
-    ]
-    for i, (key, value) in enumerate(mono_lines):
-        s += (f'<text x="48" y="{248 + i * 42}" font-family="{MONO}" font-size="23" '
-              f'font-weight="700" fill="{LIME}">{esc(key)}</text>'
-              f'<text x="196" y="{248 + i * 42}" font-family="{MONO}" font-size="23" '
-              f'fill="{MUTED}">{esc(value)}</text>')
+    s += (f'<text x="48" y="256" font-family="{SANS}" font-size="21.5" '
+          f'letter-spacing="-0.2" fill="{INK}">'
+          f'Physics <tspan fill="{LIME}" font-weight="700">•</tspan> Mathematics '
+          f'<tspan fill="{LIME}" font-weight="700">•</tspan> AI '
+          f'<tspan fill="{LIME}" font-weight="700">|</tspan> Advanced Prompt Engineering '
+          f'<tspan fill="{LIME}" font-weight="700">|</tspan> DSA in C++ '
+          f'<tspan fill="{LIME}" font-weight="700">|</tspan> Advanced AI Tools '
+          f'&amp; Workflows…</text>'
+          f'<text x="48" y="302" font-family="{SANS}" font-size="23" font-style="italic" '
+          f'fill="{MUTED}">Be curious, for the love of '
+          f'<tspan fill="{LIME}" font-weight="700">Physics</tspan>.</text>')
     s += panel_close(w, h)
     write("about.svg", s)
 
@@ -239,7 +262,7 @@ def featured():
                    "papers, built with my professors."],
                   "Study app", "#8b93b8", "#ffb86b", "open repo")
     featured_card("card-mirai-progression-tracker.svg", "ct", "mirai-progression-tracker",
-                  ["MSOT student progression tracker — AKTU NEP",
+                  ["Student progression tracker — AKTU NEP",
                    "scheme, Supabase, faculty/student dashboards."],
                   "TypeScript", "#3178c6", "#3ddc84", "open repo")
 
@@ -412,20 +435,40 @@ def year_in_code(data):
     for _, wi, di, d in cells:
         x, y = iso(wi, di)
         t = wi / max(1, nw - 1)
+        # Bars rise in a soft wave sweeping across the city, week by week.
+        # Hold-at-0 keyframes (instead of opacity="0") so static renderers
+        # that ignore SMIL still show the finished city.
+        begin = 0.15 + wi * 0.035 + di * 0.025
+
+        def wave(dur):
+            total = begin + dur
+            hold = begin / total
+            return (f'dur="{total:.2f}s" calcMode="spline" '
+                    f'keyTimes="0;{hold:.3f};1" '
+                    f'keySplines="0 0 1 1;0.22 0.61 0.21 1" fill="freeze"')
+
         if d["count"] == 0:
-            # flat dark tile
+            # flat dark tile, fading in with the wave
             pts = f"{x},{y} {x + tw},{y + th} {x},{y + 2 * th} {x - tw},{y + th}"
-            s += f'<polygon points="{pts}" fill="#141a3d" stroke="#1d2450" stroke-width="0.6"/>'
+            s += (f'<polygon points="{pts}" fill="#141a3d" stroke="#1d2450" '
+                  f'stroke-width="0.6">'
+                  f'<animate attributeName="opacity" values="0;0;1" '
+                  f'{wave(0.6)}/></polygon>')
             continue
         bh = 8 + max_h * math.sqrt(min(d["count"], 30) / 30)
         top = ramp_color(t, max(1, d["level"]))
         left, right = shade(top, 0.55), shade(top, 0.78)
-        s += (f'<polygon points="{x - tw},{y + th} {x},{y + 2 * th} {x},{y + 2 * th - bh} '
+        rise = min(bh, 52)
+        s += (f'<g>'
+              f'<animate attributeName="opacity" values="0;0;1" {wave(0.75)}/>'
+              f'<animateTransform attributeName="transform" type="translate" '
+              f'values="0 {rise:.0f};0 {rise:.0f};0 0" {wave(0.75)}/>'
+              f'<polygon points="{x - tw},{y + th} {x},{y + 2 * th} {x},{y + 2 * th - bh} '
               f'{x - tw},{y + th - bh}" fill="{left}"/>'
               f'<polygon points="{x + tw},{y + th} {x},{y + 2 * th} {x},{y + 2 * th - bh} '
               f'{x + tw},{y + th - bh}" fill="{right}"/>'
               f'<polygon points="{x},{y - bh} {x + tw},{y + th - bh} {x},{y + 2 * th - bh} '
-              f'{x - tw},{y + th - bh}" fill="{top}"/>')
+              f'{x - tw},{y + th - bh}" fill="{top}"/></g>')
 
     s += mascot(1035, 315)
     s += panel_close(w, h)

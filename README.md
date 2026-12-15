@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Shivansh Singh Pokhariya — physics / artificial intelligence / NVIDIA" />
+  <img src="assets/hero.svg" width="100%" alt="Shivansh Singh Pokhariya — physics / artificial intelligence" />
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="https://github.com/shivvpokhariya-lgtm"><img src="assets/card-mirai-academy.svg" width="49.3%" alt="mirai-academy — study app with 11,704 JEE PYQs" /></a>
-  <a href="https://github.com/shivvpokhariya-lgtm/mirai-progression-tracker"><img src="assets/card-mirai-progression-tracker.svg" width="49.3%" alt="mirai-progression-tracker — MSOT student progression tracker, AKTU NEP scheme, Supabase backend" /></a>
+  <a href="https://github.com/shivvpokhariya-lgtm/mirai-progression-tracker"><img src="assets/card-mirai-progression-tracker.svg" width="49.3%" alt="mirai-progression-tracker — student progression tracker, AKTU NEP scheme, Supabase backend" /></a>
 </p>
 
 <p align="center">
