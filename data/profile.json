@@ -1,3 +1,49 @@
-{"stats": {"commits": 210, "prs": 1, "issues": 0, "stars": 0, "repos": 12},
- "languages": [["HTML", 68.45], ["JavaScript", 16.86], ["Kotlin", 9.37], ["Python", 4.05], ["PLpgSQL", 0.83], ["CSS", 0.45]],
- "projects": {"aarthik": {"stars": 0, "forks": 1}, "sableshield": {"stars": 0, "forks": 0}, "mirai-progression-tracker": {"stars": 0, "forks": 0}}}
+{
+ "stats": {
+  "commits": 221,
+  "prs": 1,
+  "issues": 0,
+  "stars": 0,
+  "repos": 11
+ },
+ "languages": [
+  [
+   "HTML",
+   66.68
+  ],
+  [
+   "JavaScript",
+   16.42
+  ],
+  [
+   "Kotlin",
+   9.12
+  ],
+  [
+   "Python",
+   5.72
+  ],
+  [
+   "PLpgSQL",
+   0.81
+  ],
+  [
+   "CSS",
+   0.43
+  ]
+ ],
+ "projects": {
+  "aarthik": {
+   "stars": 0,
+   "forks": 1
+  },
+  "sableshield": {
+   "stars": 0,
+   "forks": 0
+  },
+  "mirai-progression-tracker": {
+   "stars": 0,
+   "forks": 0
+  }
+ }
+}
